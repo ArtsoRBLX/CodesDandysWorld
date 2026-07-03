@@ -1,0 +1,21 @@
+function hasProperty(object, propertyName)
+	local success, _ = pcall(function()
+		object[propertyName] = object[propertyName]
+	end)
+	return success
+end
+
+if screengui ~= nil then
+	print("screengui founded")
+	local popup = screengui:FindFirstChild("PopUp")
+	if popup ~= nil then
+		print(popup.Name.." Founded")
+		local list = popup:GetChildren()
+		for itemidx in list do
+			if hasProperty(list[itemidx], "Visible") then
+				print("hide "..list[itemidx].Name)
+				list[itemidx].Visible = false
+			end
+		end
+	end
+end
